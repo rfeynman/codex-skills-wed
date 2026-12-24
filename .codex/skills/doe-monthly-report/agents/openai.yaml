@@ -1,0 +1,4 @@
+interface:
+  display_name: "DoE Monthly Report"
+  short_description: "Create polished monthly DOE EIC Word reports"
+  default_prompt: "Use $doe-monthly-report to turn this month’s Markdown progress update into a polished, passive-voice DOE EIC Word report."

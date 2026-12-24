@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical PowerPoint Polish"
+  short_description: "Arial typography, clean layouts, and clear summaries"
+  default_prompt: "Use $technical-pptx-polish to polish this deck with our agreed typography, bullet, layout, and summary rules."
