@@ -2,7 +2,35 @@
 
 This repository contains 59 personal skill definitions and their supporting files. It preserves both user skill locations and the Skills CLI source records. Install plugin skills through the Codex desktop app. Codex supplies its system skills separately.
 
-## Install on another Mac with Codex already installed
+## One-time Mac install
+
+If Codex is already installed and someone sent you `codex-skills-transfer.tar.gz`, you only need Terminal. You can install the skills without Git or a GitHub account.
+
+1. Save the archive in **Downloads** and quit Codex.
+2. Open **Terminal** and run this command.
+
+```zsh
+tar -xkf ~/Downloads/codex-skills-transfer.tar.gz -C "$HOME"
+```
+
+3. Reopen Codex and type `$caveman` in a new chat to check that the skill appears.
+
+**Why use `$HOME`?** The archive already contains the paths `.agents/skills/` and `.codex/skills/`. Extracting it in your home folder puts the skills in `~/.agents/skills/` and `~/.codex/skills/`. The `-k` option keeps existing files. Missing files can still be added to existing skill folders.
+
+This is a one-time copy. It receives no automatic updates. Some skills need [additional software](#set-up-local-dependencies).
+
+### Create the archive on the sender’s Mac
+
+From the repository folder, run this command to package the skills from the latest local commit. Send the resulting file from **Downloads**.
+
+```zsh
+git archive --format=tar.gz -o "$HOME/Downloads/codex-skills-transfer.tar.gz" HEAD .agents/skills .codex/skills
+```
+
+## Optional Mac install with Git
+
+<details>
+<summary>Show instructions for a Mac with access to the private repository</summary>
 
 1. Quit Codex on the second Mac. Open **Terminal** and run `git --version`. If macOS offers to install the command line tools, finish that first.
 2. Make sure Git can access [rfeynman/codex-skills-wed](https://github.com/rfeynman/codex-skills-wed). The commands use HTTPS. If you use GitHub SSH keys, set `url` below to `git@github.com:rfeynman/codex-skills-wed.git`. Signing in to Codex and signing in to GitHub are separate steps.
@@ -54,6 +82,8 @@ git -C "$HOME/Coding/AI/agent" pull --ff-only &&
 ```
 
 See [local dependencies](#set-up-local-dependencies) for Graphify and Humanize, especially if the second Mac uses a different username.
+
+</details>
 
 ## Restore on Windows
 
