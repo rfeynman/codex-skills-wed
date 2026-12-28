@@ -1,0 +1,107 @@
+/* Carbon productive web profile. Load IBM Plex Sans in the host project. */
+:root {
+  /* https://carbondesignsystem.com/elements/spacing/overview/ */
+  --space-01: 0.125rem;
+  --space-02: 0.25rem;
+  --space-03: 0.5rem;
+  --space-04: 0.75rem;
+  --space-05: 1rem;
+  --space-06: 1.5rem;
+  --space-07: 2rem;
+  --space-08: 2.5rem;
+  --space-09: 3rem;
+  --space-10: 4rem;
+  --space-11: 5rem;
+  --space-12: 6rem;
+  --space-13: 10rem;
+
+  /* https://carbondesignsystem.com/elements/2x-grid/overview/ */
+  --zero: 0;
+  --size-8: 8px;
+  --size-16: 16px;
+  --size-24: 24px;
+  --size-32: 32px;
+  --size-48: 48px;
+  --size-64: 64px;
+  --size-80: 80px;
+  --bp-sm: 320px;
+  --bp-md: 672px;
+  --bp-lg: 1056px;
+  --bp-xl: 1312px;
+  --bp-max: 1584px;
+  --grid-columns: 4;
+  --grid-margin: var(--zero);
+  --grid-padding: var(--size-16);
+  --grid-gutter: var(--size-32);
+  --grid-tracks: repeat(var(--grid-columns), minmax(0, 1fr));
+
+  /* https://ant.design/docs/react/customize-theme/#design-token */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-base: 6px;
+  --radius-lg: 8px;
+  --radius-outer: 4px;
+
+  /* https://carbondesignsystem.com/elements/typography/type-sets/ */
+  --font-family: "IBM Plex Sans";
+
+  --font-label-01: 0.75rem;
+  --line-label-01: 1rem;
+  --weight-label-01: 400;
+  --tracking-label-01: 0.32px;
+
+  --font-body-compact-01: 0.875rem;
+  --line-body-compact-01: 1.125rem;
+  --weight-body-compact-01: 400;
+  --tracking-body-compact-01: 0.16px;
+
+  --font-body-01: 0.875rem;
+  --line-body-01: 1.25rem;
+  --weight-body-01: 400;
+  --tracking-body-01: 0.16px;
+
+  --font-heading-compact-01: 0.875rem;
+  --line-heading-compact-01: 1.125rem;
+  --weight-heading-compact-01: 600;
+  --tracking-heading-compact-01: 0.16px;
+
+  --font-heading-01: 0.875rem;
+  --line-heading-01: 1.25rem;
+  --weight-heading-01: 600;
+  --tracking-heading-01: 0.16px;
+
+  --font-heading-03: 1.25rem;
+  --line-heading-03: 1.75rem;
+  --weight-heading-03: 400;
+  --tracking-heading-03: 0px;
+
+  --font-heading-04: 1.75rem;
+  --line-heading-04: 2.25rem;
+  --weight-heading-04: 400;
+  --tracking-heading-04: 0px;
+
+  --font-heading-05: 2rem;
+  --line-heading-05: 2.5rem;
+  --weight-heading-05: 400;
+  --tracking-heading-05: 0px;
+}
+
+/* Carbon grid table. Small uses the base rule. XL retains the large geometry. */
+@media (min-width: 672px) {
+  :root {
+    --grid-columns: 8;
+    --grid-margin: var(--size-16);
+  }
+}
+
+@media (min-width: 1056px) {
+  :root {
+    --grid-columns: 16;
+  }
+}
+
+@media (min-width: 1584px) {
+  :root {
+    --grid-margin: var(--size-24);
+  }
+}
