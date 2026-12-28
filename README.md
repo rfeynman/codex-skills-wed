@@ -2,55 +2,54 @@
 
 This repository contains 59 personal skill definitions and their supporting files. It preserves both user skill locations and the Skills CLI source records. Install plugin skills through the Codex desktop app. Codex supplies its system skills separately.
 
-## One-time Mac install
+## Install on macOS
 
-If Codex is already installed and someone sent you `codex-skills-transfer.tar.gz`, you only need Terminal. You can install the skills without Git or a GitHub account.
+With Git available and Codex closed, paste this block into Terminal. It clones the public GitHub repository into your home folder and copies the skills into `~/.agents/skills/` and `~/.codex/skills/`. Existing files are kept.
 
-1. Save the archive in **Downloads** and quit Codex.
-2. Open **Terminal** and run this command.
-
-```zsh
-tar -xkf ~/Downloads/codex-skills-transfer.tar.gz -C "$HOME"
+```bash
+repo="$HOME/codex-skills-wed"
+git clone https://github.com/rfeynman/codex-skills-wed.git "$repo" &&
+  mkdir -p "$HOME/.agents/skills" "$HOME/.codex/skills" &&
+  rsync -a --ignore-existing "$repo/.agents/skills/" "$HOME/.agents/skills/" &&
+  rsync -a --ignore-existing "$repo/.codex/skills/" "$HOME/.codex/skills/"
 ```
 
-3. Reopen Codex and type `$caveman` in a new chat to check that the skill appears.
-
-**Why use `$HOME`?** The archive already contains the paths `.agents/skills/` and `.codex/skills/`. Extracting it in your home folder puts the skills in `~/.agents/skills/` and `~/.codex/skills/`. The `-k` option keeps existing files. Missing files can still be added to existing skill folders.
-
-This is a one-time copy. It receives no automatic updates. Some skills need [additional software](#set-up-local-dependencies).
-
-### Create the archive on the sender’s Mac
-
-From the repository folder, run this command to package the skills from the latest local commit. Send the resulting file from **Downloads**.
-
-```zsh
-git archive --format=tar.gz -o "$HOME/Downloads/codex-skills-transfer.tar.gz" HEAD .agents/skills .codex/skills
-```
+If you already cloned the repository, point `repo` at that folder and run the commands starting with `mkdir`. Reopen Codex and type `$caveman` in a new chat to check the installation.
 
 ## Restore on Windows
 
-Clone this repository with Git, then run these commands in PowerShell from the clone. The first command packages the tracked skill files. The second restores them under your user profile and keeps files that already exist.
+With Git for Windows available and Codex closed, paste this block into PowerShell. It clones the repository into your user profile, then installs the skills under that profile and keeps existing files.
 
 ```powershell
-$skillsArchive = Join-Path $env:TEMP 'codex-skills-restore.tar'
-git archive --format=tar -o $skillsArchive HEAD .agents/skills .agents/.skill-lock.json .codex/skills
-if ($LASTEXITCODE -eq 0) {
-    tar.exe -xkf $skillsArchive -C $env:USERPROFILE
+& {
+    $repo = Join-Path $env:USERPROFILE 'codex-skills-wed'
+    git clone https://github.com/rfeynman/codex-skills-wed.git $repo
+    if ($LASTEXITCODE -ne 0) { return }
+
+    $skillsArchive = Join-Path $env:TEMP 'codex-skills-restore.tar'
+    git -C $repo archive --format=tar -o $skillsArchive HEAD .agents/skills .agents/.skill-lock.json .codex/skills
+    if ($LASTEXITCODE -eq 0) {
+        tar.exe -xkf $skillsArchive -C $env:USERPROFILE
+    }
 }
 ```
 
-Open or restart the native Windows Codex app. Type `$gsap` or `$diagram` in the composer to check that the skills appear.
+Reopen the native Windows Codex app and type `$caveman` in a new chat.
 
 ## Restore on Linux or WSL
 
-Run these commands from the clone. For Codex running inside WSL, run them in the WSL shell to restore to its Linux home directory.
+With Git available, paste this block into a Linux terminal. If you run Codex inside WSL, use your WSL terminal so the skills go into your Linux home directory. For the native Windows app, follow the PowerShell instructions above.
 
 ```bash
-skills_archive="$(mktemp)"
-git archive --format=tar -o "$skills_archive" HEAD \
-  .agents/skills .agents/.skill-lock.json .codex/skills &&
+repo="$HOME/codex-skills-wed"
+git clone https://github.com/rfeynman/codex-skills-wed.git "$repo" &&
+  skills_archive="$(mktemp)" &&
+  git -C "$repo" archive --format=tar -o "$skills_archive" HEAD \
+    .agents/skills .agents/.skill-lock.json .codex/skills &&
   tar -xkf "$skills_archive" -C "$HOME"
 ```
+
+Start a new Codex session and type `$caveman` to check the installation.
 
 ## Apply later updates on Windows or Linux
 
