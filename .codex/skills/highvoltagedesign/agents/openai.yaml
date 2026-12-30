@@ -1,0 +1,4 @@
+interface:
+  display_name: "High Voltage Design"
+  short_description: "Optimize Superfish electrostatics and document HV designs"
+  default_prompt: "Use $highvoltagedesign to model and optimize my high-voltage geometry, confirm materials and permittivities with me where unclear, and deliver surface fields, a report and a dimensioned PDF."
