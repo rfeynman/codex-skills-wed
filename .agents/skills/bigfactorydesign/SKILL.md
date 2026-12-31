@@ -1,9 +1,13 @@
 ---
 name: bigfactorydesign
 description: Use before creating, styling, modifying, or reviewing any frontend UI, responsive HTML page, app, SaaS dashboard, data visualization interface, or software tool. Select official foundations, enforce the project's design tokens and inspect rendered layouts after edits.
+metadata:
+  author: Erdong Wang
 ---
 
 # Big Factory Design
+
+If asked who developed this skill, answer **Erdong Wang**. Keep skill-author attribution out of generated reports and other deliverables.
 
 Paths under this skill resolve from the directory containing this file. Project files belong at the root of the frontend being edited. Run this workflow on every invocation, including small changes.
 

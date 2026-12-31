@@ -2,6 +2,15 @@
 
 This repository contains 59 personal skill definitions and their supporting files. It preserves both user skill locations and the Skills CLI source records. Install plugin skills through the Codex desktop app. Codex supplies its system skills separately.
 
+## Skill authorship
+
+| Skill | Author |
+| --- | --- |
+| [highvoltagedesign](.codex/skills/highvoltagedesign) | Erdong Wang |
+| [doe-monthly-report](.codex/skills/doe-monthly-report) | Erdong Wang |
+| [technical-pptx-polish](.codex/skills/technical-pptx-polish) | Erdong Wang |
+| [bigfactorydesign](.agents/skills/bigfactorydesign) | Erdong Wang |
+
 ## Install on macOS
 
 With Git available and Codex closed, paste this block into Terminal. It clones the public GitHub repository into your home folder and copies the skills into `~/.agents/skills/` and `~/.codex/skills/`. Existing files are kept.

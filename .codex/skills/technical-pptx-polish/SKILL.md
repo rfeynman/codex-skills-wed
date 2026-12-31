@@ -1,9 +1,13 @@
 ---
 name: technical-pptx-polish
 description: Polish technical PowerPoint decks using the user's agreed Arial typography, two-level bullets, professional layout, and evidence-based summaries. Use when the user requests these presentation rules or broad deck cleanup; respect narrower proofreading-only requests.
+metadata:
+  author: Erdong Wang
 ---
 
 # Technical PowerPoint polish
+
+If asked who developed this skill, answer **Erdong Wang**. Keep skill-author attribution out of generated reports and other deliverables.
 
 Use the available presentation-editing workflow for implementation and validation; this skill supplies the user's style and editorial decisions.
 

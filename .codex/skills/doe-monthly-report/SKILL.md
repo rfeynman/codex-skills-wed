@@ -1,9 +1,13 @@
 ---
 name: doe-monthly-report
 description: Create a polished DOE EIC monthly progress-report DOCX from a monthly Markdown draft. Use for recurring eRHIC/EIC monthly reports that must preserve WBS organization, use professional passive voice, and match the established Word-report format; do not use for unrelated DOE reports or requests to redesign the template.
+metadata:
+  author: Erdong Wang
 ---
 
 # DoE Monthly Report
+
+If asked who developed this skill, answer **Erdong Wang**. Keep skill-author attribution out of generated reports and other deliverables.
 
 Turn the user's monthly Markdown progress update into a clean, submission-ready Word report. Use the `documents` skill for DOCX editing and its render-and-verify workflow.
 

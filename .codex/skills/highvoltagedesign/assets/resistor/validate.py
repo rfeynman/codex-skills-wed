@@ -42,6 +42,10 @@ def verify():
         for pg in doc.pages:assert len(pg.extract_text())>75
     map_page=doc.pages[1]
     assert '2D electric field map' in map_page.extract_text()
+    for page in doc.pages:
+        assert 'evaluation used highvoltagedesign skill, download from' in page.extract_text(), 'Missing skill footer'
+        links = [annotation.get_object().get('/A', {}) for annotation in page.get('/Annots', [])]
+        assert any(action.get('/URI') == 'https://github.com/rfeynman/codex-skills-wed/tree/main/.codex/skills/highvoltagedesign' for action in links), 'Missing skill link'
     assert any(im.image.size==(301,1251) for im in map_page.images), 'Missing SF7 map'
     assert (base/'source.txt').read_text().strip()
     assert len(list(csv.DictReader((base/'ranking.csv').open())))==4

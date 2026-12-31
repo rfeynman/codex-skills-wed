@@ -31,6 +31,10 @@ g=grid('recommended')
 p=canvas.Canvas(str(base/'field_report.pdf'),pagesize=(792,1008))
 p.setTitle('Resistor tank | 03 | Spherical shell design study')
 ink='#132c40';blue='#075b89';teal='#006c68';grey='#486477';orange='#9b411a'
+
+SKILL_FOOTER_PREFIX = 'evaluation used highvoltagedesign skill, download from '
+SKILL_URL = 'https://github.com/rfeynman/codex-skills-wed/tree/main/.codex/skills/highvoltagedesign'
+
 def text(x,y,t,n=11,c=ink,bold=False):
     p.setFont('b' if bold else 'a',n);p.setFillColor(HexColor(c));p.drawString(x,1008-y,t)
 def box(x,y,w,h,c):
@@ -46,6 +50,19 @@ def page(i,title,subtitle):
     box(42,112,708,1,blue);box(42,957,708,1,blue)
     text(43,978,'Superfish   /   25 in tank   /   Coordinates in inches   /   Comparative model only',10,grey)
     text(703,978,f'{i}  /  7',10,blue,True)
+
+    p.saveState()
+    right = 750
+    baseline = 17
+    size = 8
+    url_width = metrics.stringWidth(SKILL_URL, 'a', size)
+    p.setFont('a', size)
+    p.setFillColor(HexColor(grey))
+    p.drawRightString(right - url_width, baseline, SKILL_FOOTER_PREFIX)
+    p.setFillColor(HexColor(blue))
+    p.drawRightString(right, baseline, SKILL_URL)
+    p.linkURL(SKILL_URL, (right - url_width, baseline - 2, right, baseline + size))
+    p.restoreState()
 def table(y,widths,records,x0=42):
     for i,values in enumerate(records):
         x=x0;box(x0,y,sum(widths),27,ink if not i else '#eaf2f6' if i%2 else '#f6f9fb')
